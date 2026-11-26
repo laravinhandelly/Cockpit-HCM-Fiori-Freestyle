@@ -1,0 +1,266 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <VBox class="hcmEmployeeFilters">
+
+        <!-- GRUPO 1: IDENTIFICAÇÃO -->
+        <VBox class="hcmFilterGroup hcmFilterIdentity">
+
+            <HBox
+                alignItems="Center"
+                class="hcmFilterGroupHeader sapUiSmallMarginBottom">
+
+                <core:Icon
+                    src="sap-icon://employee"
+                    class="hcmFilterGroupIcon"/>
+
+                <Title
+                    text="Identificação"
+                    level="H5"/>
+
+            </HBox>
+
+            <HBox
+                width="100%"
+                wrap="Wrap"
+                alignItems="End"
+                class="hcmFilterFields hcmFilterFieldsIdentity">
+
+                <!-- MATRÍCULA -->
+                <VBox class="hcmFilterField hcmFilterIdentityEmployee">
+
+                    <Label
+                        text="Matrícula"
+                        labelFor="filterEmployee"/>
+
+                    <Input
+                        id="filterEmployee"
+                        width="100%"
+                        showValueHelp="true"
+                        valueHelpRequest=".onOpenEmployeeVH"/>
+
+                </VBox>
+
+                <!-- NOME COMPLETO -->
+                <VBox class="hcmFilterField hcmFilterIdentityName">
+
+                    <Label
+                        text="Nome completo"
+                        labelFor="filterEmployeeName"/>
+
+                    <Input
+                        id="filterEmployeeName"
+                        width="100%"/>
+
+                </VBox>
+
+                <!-- EMPRESA -->
+                <VBox class="hcmFilterField hcmFilterIdentityCompany">
+
+                    <Label
+                        text="Empresa"
+                        labelFor="filterCompany"/>
+
+                    <Input
+                        id="filterCompany"
+                        width="100%"
+                        showValueHelp="true"
+                        valueHelpRequest=".onOpenCompanyVH"/>
+
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+
+        <!-- GRUPO 2: VÍNCULO FUNCIONAL -->
+        <VBox
+            class="hcmFilterGroup hcmFilterEmployment">
+
+            <HBox
+                alignItems="Center"
+                class="hcmFilterGroupHeader">
+
+                <core:Icon
+                    src="sap-icon://business-suite"
+                    class="hcmFilterGroupIcon"/>
+
+                <Title
+                    text="Vínculo funcional"
+                    level="H5"/>
+
+            </HBox>
+
+            <HBox
+                width="100%"
+                wrap="Wrap"
+                alignItems="End"
+                class="hcmFilterFields hcmFilterFieldsEmployment">
+
+                <!-- ÁREA DE PESSOAL -->
+                <VBox class="hcmFilterField">
+
+                    <Label
+                        text="Área de pessoal"
+                        labelFor="filterPersonnelArea"/>
+
+                    <Input
+                        id="filterPersonnelArea"
+                        width="100%"
+                        showValueHelp="true"
+                        valueHelpRequest=".onOpenPersonnelAreaVH"
+                        change=".onPersonnelAreaChange"/>
+
+                </VBox>
+
+                <!-- SUBÁREA DE PESSOAL -->
+                <VBox class="hcmFilterField">
+
+                    <Label
+                        text="Subárea de pessoal"
+                        labelFor="filterPersonnelSubarea"/>
+
+                    <Input
+                        id="filterPersonnelSubarea"
+                        width="100%"
+                        showValueHelp="true"
+                        valueHelpRequest=".onOpenPersonnelSubareaVH"/>
+
+                </VBox>
+
+                <!-- GRUPO DE EMPREGADOS -->
+                <VBox class="hcmFilterField">
+
+                    <Label
+                        text="Grupo de empregados"
+                        labelFor="filterEmployeeGroup"/>
+
+                    <Input
+                        id="filterEmployeeGroup"
+                        width="100%"
+                        showValueHelp="true"
+                        valueHelpRequest=".onOpenEmployeeGroupVH"
+                        change=".onEmployeeGroupChange"/>
+
+                </VBox>
+
+                <!-- SUBGRUPO DE EMPREGADOS -->
+                <VBox class="hcmFilterField">
+
+                    <Label
+                        text="Subgrupo de empregados"
+                        labelFor="filterEmployeeSubgroup"/>
+
+                    <Input
+                        id="filterEmployeeSubgroup"
+                        width="100%"
+                        showValueHelp="true"
+                        valueHelpRequest=".onOpenEmployeeSubgroupVH"/>
+
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+
+        <!-- GRUPO 3: FILTROS ORGANIZACIONAIS -->
+        <Panel
+            expandable="true"
+            expanded="false"
+            headerText="Filtros organizacionais"
+            class="hcmAdvancedFilterPanel">
+
+            <content>
+
+                <VBox class="hcmAdvancedFilterContent">
+
+                    <Text
+                        text="Refine a consulta utilizando a estrutura organizacional do colaborador."
+                        class="hcmSectionDescription sapUiSmallMarginBottom"/>
+
+                    <HBox
+                        width="100%"
+                        wrap="Wrap"
+                        alignItems="End"
+                        class="hcmFilterFields hcmFilterFieldsOrganizational">
+
+                        <!-- UNIDADE ORGANIZACIONAL -->
+                        <VBox class="hcmFilterField">
+
+                            <Label
+                                text="Unidade organizacional"
+                                labelFor="filterOrgUnit"/>
+
+                            <Input
+                                id="filterOrgUnit"
+                                width="100%"
+                                showValueHelp="true"
+                                valueHelpRequest=".onOpenOrgUnitVH"/>
+
+                        </VBox>
+
+                        <!-- CARGO -->
+                        <VBox class="hcmFilterField">
+
+                            <Label
+                                text="Cargo"
+                                labelFor="filterPosition"/>
+
+                            <Input
+                                id="filterPosition"
+                                width="100%"
+                                showValueHelp="true"
+                                valueHelpRequest=".onOpenPositionVH"/>
+
+                        </VBox>
+
+                        <!-- CENTRO DE CUSTO -->
+                        <VBox class="hcmFilterField">
+
+                            <Label
+                                text="Centro de custo"
+                                labelFor="filterCostCenter"/>
+
+                            <Input
+                                id="filterCostCenter"
+                                width="100%"
+                                showValueHelp="true"
+                                valueHelpRequest=".onOpenCostCenterVH"/>
+
+                        </VBox>
+
+                    </HBox>
+
+                </VBox>
+
+            </content>
+
+        </Panel>
+
+        <!-- AÇÕES DOS FILTROS -->
+        <HBox
+            width="100%"
+            justifyContent="End"
+            alignItems="Center"
+            class="hcmFilterActions">
+
+            <Button
+                text="Limpar filtros"
+                type="Transparent"
+                icon="sap-icon://clear-filter"
+                press=".onClearEmployeeFilters"
+                class="sapUiTinyMarginEnd"/>
+
+            <Button
+                text="Aplicar filtros"
+                type="Emphasized"
+                icon="sap-icon://filter"
+                press=".onApplyEmployeeFilters"/>
+
+        </HBox>
+
+    </VBox>
+
+</core:FragmentDefinition>

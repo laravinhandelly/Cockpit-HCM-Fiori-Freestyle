@@ -1,0 +1,617 @@
+
+<mvc:View
+    controllerName="com.moovilms.hcmcockpit.freestyle.zui5hcmcockpitfreestyle.ext.controller.EmployeeObjectPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:uxap="sap.uxap">
+
+    <uxap:ObjectPageLayout
+        id="employeeObjectPage"
+        showTitleInHeaderContent="true"
+        showHeaderContent="true"
+        useIconTabBar="false"
+        upperCaseAnchorBar="false"
+        enableLazyLoading="true"
+        class="hcmObjectPage">
+
+        <!-- CABEÇALHO -->
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+
+                <uxap:expandedHeading>
+                    <VBox>
+                        <Title
+                            text="{EmployeeFullName}"
+                            level="H1"/>
+
+                        <ObjectIdentifier
+                            title="{Employee}"
+                            text="Matrícula do colaborador"/>
+                    </VBox>
+                </uxap:expandedHeading>
+
+                <uxap:snappedHeading>
+                    <Title
+                        text="{EmployeeFullName}"
+                        level="H3"/>
+                </uxap:snappedHeading>
+
+                <uxap:actions>
+                    <Button
+                        id="toggleFullScreen"
+                        text="Expandir"
+                        icon="sap-icon://full-screen"
+                        type="Transparent"
+                        press=".onToggleFullScreen"
+                        tooltip="Expandir dossiê"/>
+                    
+                    <Button
+                        id="generateIndividualDossier"
+                        text="Gerar dossiê"
+                        icon="sap-icon://pdf-attachment"
+                        type="Emphasized"
+                        press=".onGenerateIndividualDossier"
+                        tooltip="Gerar dossiê funcional deste colaborador"/>
+
+                    <Button
+                        text="Voltar ao Cockpit"
+                        icon="sap-icon://nav-back"
+                        type="Transparent"
+                        press=".onNavBack"/>
+                </uxap:actions>
+
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <!-- INFORMAÇÕES PRINCIPAIS -->
+        <uxap:headerContent>
+            <HBox
+                width="100%"
+                wrap="Wrap"
+                class="hcmObjectPageHeaderContent">
+
+                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                    <HBox
+                        alignItems="Center"
+                        class="hcmObjectPageFieldLabel">
+                        <core:Icon
+                            src="sap-icon://building"
+                            class="hcmFieldIcon"/>
+                        <Label text="Empresa"/>
+                    </HBox>
+                    <ObjectStatus
+                        text="{CompanyCode}"/>
+                </VBox>
+
+                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                    <HBox
+                        alignItems="Center"
+                        class="hcmObjectPageFieldLabel">
+                        <core:Icon
+                            src="sap-icon://org-chart"
+                            class="hcmFieldIcon"/>
+                        <Label text="Unidade organizacional"/>
+                    </HBox>
+                    <Text text="{OrganizationalUnitDescription}"/>
+                </VBox>
+
+                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                    <HBox
+                        alignItems="Center"
+                        class="hcmObjectPageFieldLabel">
+                        <core:Icon
+                            src="sap-icon://business-card"
+                            class="hcmFieldIcon"/>
+                        <Label text="Cargo"/>
+                    </HBox>
+                    <Text text="{PositionDescription}"/>
+                </VBox>
+
+                <VBox class="sapUiMediumMarginEnd sapUiSmallMarginBottom">
+                    <HBox
+                        alignItems="Center"
+                        class="hcmObjectPageFieldLabel">
+                        <core:Icon
+                            src="sap-icon://map"
+                            class="hcmFieldIcon"/>
+                        <Label text="Área de pessoal"/>
+                    </HBox>
+                    <Text text="{PersonnelArea}"/>
+                </VBox>
+
+            </HBox>
+        </uxap:headerContent>
+
+        <uxap:sections>
+
+            <!-- 1. DADOS PESSOAIS -->
+            <uxap:ObjectPageSection
+                title="Dados pessoais"
+                titleUppercase="false">
+
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        title="Informações pessoais">
+
+                        <uxap:blocks>
+                            <VBox class="sapUiSmallMargin">
+
+                                <HBox
+                                    wrap="Wrap"
+                                    class="hcmObjectPageFieldGrid">
+
+                                    <VBox width="16rem">
+                                        <Label text="Data de nascimento"/>
+                                        <Text
+                                            text="{
+                                                path: 'BirthDate',
+                                                type: 'sap.ui.model.odata.type.DateTime',
+                                                formatOptions: {
+                                                    pattern: 'dd/MM/yyyy'
+                                                },
+                                                constraints: {
+                                                    displayFormat: 'Date'
+                                                }
+                                            }"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Sexo"/>
+                                        <Text text="{GenderDescription}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Estado civil"/>
+                                        <Text text="{MaritalStatusDescription}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Estado civil desde"/>
+                                        <Text
+                                            text="{
+                                                path: 'MaritalStatusSince',
+                                                type: 'sap.ui.model.odata.type.DateTime',
+                                                formatOptions: {
+                                                    pattern: 'dd/MM/yyyy'
+                                                },
+                                                constraints: {
+                                                    displayFormat: 'Date'
+                                                }
+                                            }"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Nacionalidade"/>
+                                        <Text text="{NationalityDescription}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Idioma de comunicação"/>
+                                        <Text text="{ComLanguageDescription}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Forma de tratamento"/>
+                                        <Text text="{FormOfAddressDescription}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Título"/>
+                                        <Text text="{TitleDescription}"/>
+                                    </VBox>
+
+                                </HBox>
+                            </VBox>
+                        </uxap:blocks>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- 2. DADOS ORGANIZACIONAIS -->
+            <uxap:ObjectPageSection
+                title="Dados organizacionais"
+                titleUppercase="false">
+
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        title="Vínculo funcional e estrutura">
+
+                        <uxap:blocks>
+                            <VBox class="sapUiSmallMargin">
+
+                                <HBox
+                                    wrap="Wrap"
+                                    class="hcmObjectPageFieldGrid">
+
+                                    <VBox width="16rem">
+                                        <Label text="Empresa"/>
+                                        <Text text="{CompanyCode}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Área de pessoal"/>
+                                        <Text text="{PersonnelArea}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Subárea de pessoal"/>
+                                        <Text text="{PersonnelSubarea}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Grupo de empregados"/>
+                                        <Text text="{EmployeeGroup}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Subgrupo de empregados"/>
+                                        <Text text="{EmployeeSubgroup}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Unidade organizacional"/>
+                                        <Text text="{OrganizationalUnitDescription}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Código da unidade"/>
+                                        <Text text="{OrganizationalUnit}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Cargo"/>
+                                        <Text text="{PositionDescription}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Código do cargo"/>
+                                        <Text text="{EmployeePosition}"/>
+                                    </VBox>
+
+                                    <VBox width="16rem">
+                                        <Label text="Centro de custo"/>
+                                        <Text text="{CostCenter}"/>
+                                    </VBox>
+
+                                </HBox>
+                            </VBox>
+                        </uxap:blocks>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- 3. ENDEREÇOS -->
+            <uxap:ObjectPageSection
+                title="Endereços"
+                titleUppercase="false">
+
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        title="Endereços cadastrados">
+
+                        <uxap:blocks>
+                            <Table
+                                id="addressTable"
+                                items="{to_Address}"
+                                noDataText="Nenhum endereço encontrado"
+                                growing="true"
+                                growingThreshold="10"
+                                class="hcmObjectPageTable">
+
+                                <columns>
+                                    <Column><Text text="Tipo de endereço"/></Column>
+                                    <Column><Text text="Rua"/></Column>
+                                    <Column><Text text="Número"/></Column>
+                                    <Column><Text text="Complemento"/></Column>
+                                    <Column><Text text="Bairro"/></Column>
+                                    <Column><Text text="Cidade"/></Column>
+                                    <Column><Text text="CEP"/></Column>
+                                    <Column><Text text="Telefone"/></Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{AddressTypeDescription}"/>
+                                            <Text text="{Street}"/>
+                                            <Text text="{HouseNumber}"/>
+                                            <Text text="{AddressComplement}"/>
+                                            <Text text="{District}"/>
+                                            <Text text="{City}"/>
+                                            <Text text="{PostalCode}"/>
+                                            <Text text="{Telephone}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:blocks>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- 4. HISTÓRICO ORGANIZACIONAL -->
+            <uxap:ObjectPageSection
+                title="Histórico organizacional"
+                titleUppercase="false">
+
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        title="Histórico de vínculos organizacionais">
+
+                        <uxap:blocks>
+                            <Table
+                                id="orgHistoryTable"
+                                items="{to_OrgHistory}"
+                                noDataText="Nenhum histórico organizacional encontrado"
+                                growing="true"
+                                growingThreshold="10"
+                                class="hcmObjectPageTable">
+
+                                <columns>
+                                    <Column><Text text="Início da validade"/></Column>
+                                    <Column><Text text="Fim da validade"/></Column>
+                                    <Column><Text text="Área de pessoal"/></Column>
+                                    <Column><Text text="Descrição da área"/></Column>
+                                    <Column><Text text="Subárea"/></Column>
+                                    <Column><Text text="Descrição da subárea"/></Column>
+                                    <Column><Text text="Grupo"/></Column>
+                                    <Column><Text text="Descrição do grupo"/></Column>
+                                    <Column><Text text="Subgrupo"/></Column>
+                                    <Column><Text text="Descrição do subgrupo"/></Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text
+                                                text="{
+                                                    path: 'ValidFrom',
+                                                    type: 'sap.ui.model.odata.type.DateTime',
+                                                    formatOptions: {
+                                                        pattern: 'dd/MM/yyyy'
+                                                    },
+                                                    constraints: {
+                                                        displayFormat: 'Date'
+                                                    }
+                                                }"/>
+
+                                            <Text
+                                                text="{
+                                                    path: 'ValidTo',
+                                                    type: 'sap.ui.model.odata.type.DateTime',
+                                                    formatOptions: {
+                                                        pattern: 'dd/MM/yyyy'
+                                                    },
+                                                    constraints: {
+                                                        displayFormat: 'Date'
+                                                    }
+                                                }"/>
+
+                                            <Text text="{PersonnelArea}"/>
+                                            <Text text="{PersonnelAreaDescription}"/>
+                                            <Text text="{PersonnelSubarea}"/>
+                                            <Text text="{PersonnelSubareaDescription}"/>
+                                            <Text text="{EmployeeGroup}"/>
+                                            <Text text="{EmployeeGroupDescription}"/>
+                                            <Text text="{EmployeeSubgroup}"/>
+                                            <Text text="{EmployeeSubgroupDescription}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:blocks>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- 5. ADMISSÕES E REINGRESSOS -->
+            <uxap:ObjectPageSection
+                title="Admissões e reingressos"
+                titleUppercase="false">
+
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        title="Histórico de ingressos">
+
+                        <uxap:blocks>
+                            <Table
+                                id="hiringTable"
+                                items="{to_Hiring}"
+                                noDataText="Nenhuma admissão ou reentrada encontrada"
+                                growing="true"
+                                growingThreshold="10"
+                                class="hcmObjectPageTable">
+
+                                <columns>
+                                    <Column><Text text="Data de ingresso"/></Column>
+                                    <Column><Text text="Tipo de ingresso"/></Column>
+                                    <Column><Text text="Tipo de medida"/></Column>
+                                    <Column><Text text="Motivo da medida"/></Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text
+                                                text="{
+                                                    path: 'HiringDate',
+                                                    type: 'sap.ui.model.odata.type.DateTime',
+                                                    formatOptions: {
+                                                        pattern: 'dd/MM/yyyy'
+                                                    },
+                                                    constraints: {
+                                                        displayFormat: 'Date'
+                                                    }
+                                                }"/>
+
+                                            <ObjectStatus
+                                                text="{HiringTypeDescription}"
+                                                state="Information"/>
+
+                                            <Text text="{ActionType}"/>
+                                            <Text text="{ActionReason}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:blocks>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- 6. AUSÊNCIAS E FÉRIAS -->
+            <uxap:ObjectPageSection
+                title="Ausências e férias"
+                titleUppercase="false">
+
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        title="Registros de ausências">
+
+                        <uxap:blocks>
+                            <Table
+                                id="absenceTable"
+                                items="{to_Absences}"
+                                noDataText="Nenhuma ausência encontrada"
+                                growing="true"
+                                growingThreshold="10"
+                                class="hcmObjectPageTable">
+
+                                <columns>
+                                    <Column><Text text="Tipo de ausência"/></Column>
+                                    <Column><Text text="Descrição"/></Column>
+                                    <Column><Text text="Início"/></Column>
+                                    <Column><Text text="Fim"/></Column>
+                                    <Column><Text text="Dias"/></Column>
+                                    <Column><Text text="Horas"/></Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{AbsenceType}"/>
+                                            <Text text="{AbsenceTypeDescription}"/>
+
+                                            <Text
+                                                text="{
+                                                    path: 'ValidFrom',
+                                                    type: 'sap.ui.model.odata.type.DateTime',
+                                                    formatOptions: {
+                                                        pattern: 'dd/MM/yyyy'
+                                                    },
+                                                    constraints: {
+                                                        displayFormat: 'Date'
+                                                    }
+                                                }"/>
+
+                                            <Text
+                                                text="{
+                                                    path: 'ValidTo',
+                                                    type: 'sap.ui.model.odata.type.DateTime',
+                                                    formatOptions: {
+                                                        pattern: 'dd/MM/yyyy'
+                                                    },
+                                                    constraints: {
+                                                        displayFormat: 'Date'
+                                                    }
+                                                }"/>
+
+                                            <ObjectNumber number="{AbsenceDays}"/>
+                                            <ObjectNumber number="{AbsenceHours}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:blocks>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- 7. COTAS DE AUSÊNCIA -->
+            <uxap:ObjectPageSection
+                title="Cotas de ausência"
+                titleUppercase="false">
+
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection
+                        title="Contingentes e períodos de validade">
+
+                        <uxap:blocks>
+                            <Table
+                                id="absenceQuotaTable"
+                                items="{to_AbsenceQuotas}"
+                                noDataText="Nenhuma cota de ausência encontrada"
+                                growing="true"
+                                growingThreshold="10"
+                                class="hcmObjectPageTable">
+
+                                <columns>
+                                    <Column><Text text="Tipo de cota"/></Column>
+                                    <Column><Text text="Descrição"/></Column>
+                                    <Column><Text text="Quantidade"/></Column>
+                                    <Column><Text text="Deduzido"/></Column>
+                                    <Column><Text text="Unidade"/></Column>
+                                    <Column><Text text="Início da validade"/></Column>
+                                    <Column><Text text="Fim da validade"/></Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{QuotaType}"/>
+                                            <Text text="{QuotaTypeDescription}"/>
+
+                                            <ObjectNumber
+                                                number="{QuotaAmount}"
+                                                unit="{QuotaUnitCode}"/>
+
+                                            <ObjectNumber
+                                                number="{DeductedAmount}"
+                                                unit="{QuotaUnitCode}"/>
+
+                                            <Text text="{QuotaUnitDescription}"/>
+
+                                            <Text
+                                                text="{
+                                                    path: 'ValidFrom',
+                                                    type: 'sap.ui.model.odata.type.DateTime',
+                                                    formatOptions: {
+                                                        pattern: 'dd/MM/yyyy'
+                                                    },
+                                                    constraints: {
+                                                        displayFormat: 'Date'
+                                                    }
+                                                }"/>
+
+                                            <Text
+                                                text="{
+                                                    path: 'ValidTo',
+                                                    type: 'sap.ui.model.odata.type.DateTime',
+                                                    formatOptions: {
+                                                        pattern: 'dd/MM/yyyy'
+                                                    },
+                                                    constraints: {
+                                                        displayFormat: 'Date'
+                                                    }
+                                                }"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:blocks>
+
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+
+</mvc:View>

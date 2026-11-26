@@ -1,0 +1,761 @@
+
+/* =====================================================
+   COCKPIT HCM — ESTILIZAÇÃO GERAL
+===================================================== */
+
+/* PÁGINA E CONTAINERS */
+
+.hcmPageBackground {
+    background-color: #f3f5f7 !important;
+}
+
+.hcmMainContainer {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 2rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.hcmSectionCard {
+    width: 100%;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #e1e6eb;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(30, 55, 80, 0.045);
+}
+
+.hcmSectionDescription {
+    color: #647589;
+    font-size: 0.8125rem;
+    margin-top: 0.2rem;
+}
+
+
+/* CABEÇALHO CORPORATIVO */
+
+.hcmCockpitHeader {
+    width: 100%;
+    padding: 1.5rem 1.75rem;
+    box-sizing: border-box;
+    background: linear-gradient(115deg, #173b63, #245783);
+    border-radius: 0.75rem;
+    box-shadow: 0 3px 12px rgba(20, 48, 75, 0.16);
+}
+
+.hcmHeaderLeft {
+    gap: 1rem;
+    align-items: center;
+}
+
+.hcmHeaderLogo {
+    width: 3.25rem;
+    height: 3.25rem;
+    padding: 0.2rem;
+    object-fit: contain;
+    box-sizing: border-box;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.hcmHeaderTitles {
+    gap: 0.2rem;
+}
+
+.hcmTitleMain {
+    color: #fff !important;
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    line-height: 1.8rem;
+}
+
+.hcmTextSub {
+    color: #dce8f4 !important;
+    font-size: 0.875rem;
+}
+
+
+/* =====================================================
+   FILTRO GLOBAL DE DATA
+===================================================== */
+
+.hcmDateFilterContainer {
+    padding: 0.55rem 0.75rem;
+    background: #f5f8fb;
+    border: 1px solid #dce4ec;
+    border-radius: 0.5rem;
+}
+
+.hcmDateFilterContainer .sapMLabel {
+    color: #42566d;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   INDICADORES KPI
+===================================================== */
+
+.hcmKpiRow {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 0.75rem;
+}
+
+.hcmKpiClickableList {
+    flex: 1 1 0;
+    min-width: 14rem;
+    background: transparent !important;
+    border: none !important;
+}
+
+.hcmKpiClickableList .sapMListUl,
+.hcmKpiClickableList .sapMLIB {
+    background: transparent !important;
+    border: none !important;
+}
+
+.hcmKpiClickableList .sapMLIB {
+    cursor: pointer;
+}
+
+.hcmKpiClickableList .sapMLIBContent {
+    padding: 0 !important;
+}
+
+.hcmKpiCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 9.5rem;
+    padding: 1.25rem 1.35rem;
+    box-sizing: border-box;
+    background: #fff !important;
+    border: 1px solid #e1e6eb !important;
+    border-left-width: 4px !important;
+    border-radius: 0.7rem;
+    box-shadow: 0 2px 7px rgba(30, 55, 80, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hcmKpiTitle {
+    color: #526579 !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+}
+
+.hcmKpiValue {
+    color: #183b5b !important;
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    line-height: 2.4rem !important;
+}
+
+.hcmKpiSub {
+    color: #718096 !important;
+    font-size: 0.75rem !important;
+    line-height: 1.15rem;
+    margin-top: 0.35rem;
+}
+
+.hcmKpiIcon {
+    font-size: 1.25rem !important;
+}
+
+.hcmKpiIcon.good { color: #30914c !important; }
+.hcmKpiIcon.neutral { color: #0a6ed1 !important; }
+.hcmKpiIcon.critical { color: #e9730c !important; }
+.hcmKpiIcon.error { color: #bb0000 !important; }
+
+.hcmKpiCard.hcmBorderGood { border-left-color: #30914c !important; }
+.hcmKpiCard.hcmBorderNeutral { border-left-color: #0a6ed1 !important; }
+.hcmKpiCard.hcmBorderCritical { border-left-color: #e9730c !important; }
+.hcmKpiCard.hcmBorderError { border-left-color: #bb0000 !important; }
+
+.hcmKpiClickableList .sapMLIB:hover .hcmKpiCard {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(30, 55, 80, 0.12);
+    border-color: #c5d3e0 !important;
+}
+
+.hcmKpiClickableList .sapMLIB:focus {
+    outline: none;
+}
+
+.hcmKpiClickableList .sapMLIB:focus .hcmKpiCard {
+    outline: 2px solid #0a6ed1;
+    outline-offset: 2px;
+}
+
+.hcmActiveEmployeeDetail {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   FILTROS DE COLABORADORES
+===================================================== */
+
+.hcmEmployeeFilters {
+    width: 100%;
+    box-sizing: border-box;
+    row-gap: 0.65rem;
+}
+
+.hcmFilterHeader {
+    margin-bottom: 0.75rem;
+    gap: 0.25rem;
+}
+
+.hcmFilterGroup {
+    width: 100%;
+    padding: 0.85rem 1rem 0.2rem;
+    box-sizing: border-box;
+    background: #f8fafc;
+    border: 1px solid #e2e8ef;
+    border-radius: 0.65rem;
+}
+
+.hcmFilterGroupHeader {
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
+}
+
+.hcmFilterGroupHeader .sapMTitle {
+    color: #29445f;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.hcmFilterGroupIcon {
+    color: #2875b9;
+    font-size: 1rem;
+}
+
+.hcmFilterFields {
+    width: 100%;
+    box-sizing: border-box;
+    column-gap: 0.75rem;
+    row-gap: 0.2rem;
+}
+
+.hcmFilterFields > .sapMFlexItem {
+    min-width: 0;
+}
+
+.hcmFilterField {
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 0.7rem;
+    box-sizing: border-box;
+}
+
+.hcmFilterField .sapMLabel {
+    color: #526579;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.hcmFilterField .sapMInputBase {
+    width: 100%;
+}
+
+/* Identificação: três campos com larguras diferentes */
+
+.hcmFilterFieldsIdentity > .sapMFlexItem:nth-child(1) {
+    flex: 1 1 12rem;
+}
+
+.hcmFilterFieldsIdentity > .sapMFlexItem:nth-child(2) {
+    flex: 2 1 20rem;
+}
+
+.hcmFilterFieldsIdentity > .sapMFlexItem:nth-child(3) {
+    flex: 1.2 1 14rem;
+}
+
+/* Vínculo funcional */
+
+.hcmFilterFieldsEmployment > .sapMFlexItem {
+    flex: 1 1 13rem;
+}
+
+/* Filtros organizacionais */
+
+.hcmFilterFieldsOrganizational > .sapMFlexItem {
+    flex: 1 1 14rem;
+}
+
+
+/* PAINEL ORGANIZACIONAL EXPANSÍVEL */
+
+.hcmAdvancedFilterPanel {
+    width: 100%;
+    background: #fff !important;
+    border: 1px solid #dfe6ed !important;
+    border-radius: 0.65rem !important;
+    overflow: hidden;
+}
+
+.hcmAdvancedFilterPanel .sapMPanelHdr,
+.hcmAdvancedFilterPanel .sapMPanelWrappingDiv,
+.hcmAdvancedFilterPanel .sapMPanelWrappingDivTb {
+    color: #29445f !important;
+    font-weight: 600;
+    background: #f5f8fb !important;
+}
+
+.hcmAdvancedFilterPanel .sapMPanelExpandableIcon {
+    color: #2875b9;
+}
+
+.hcmAdvancedFilterPanel .sapMPanelContent {
+    padding: 0.85rem 1rem 0.2rem !important;
+    border-top: 1px solid #e5eaf0;
+}
+
+.hcmAdvancedFilterContent {
+    width: 100%;
+}
+
+
+/* AÇÕES DOS FILTROS */
+
+.hcmFilterActions {
+    width: 100%;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0;
+}
+
+.hcmFilterActions .sapMBtn {
+    min-width: 8rem;
+}
+
+
+/* =====================================================
+   TABELA DE COLABORADORES
+===================================================== */
+
+.hcmEmployeeTableContainer {
+    width: 100%;
+    margin-top: 1.25rem;
+    box-sizing: border-box;
+}
+
+.hcmEmployeeTableHeader {
+    width: 100%;
+    padding: 0.75rem 0 1rem;
+    box-sizing: border-box;
+}
+
+.hcmTableTitle {
+    color: var(--sapGroup_TitleTextColor);
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+}
+
+.hcmTableHeaderIcon {
+    color: var(--sapContent_IconColor);
+    margin-right: 0.5rem;
+}
+
+.hcmEmployeeCount {
+    padding: 0.4rem 0.75rem;
+    background: var(--sapInformationBackground);
+    border: 1px solid var(--sapInformationBorderColor);
+    border-radius: 1rem;
+}
+
+.hcmEmployeeCount .sapMObjStatusText {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+/* Tabela mobile */
+
+.hcmEmployeeTable {
+    width: 100%;
+}
+
+.hcmEmployeeTable .sapMListTblHeaderCell {
+    background: var(--sapList_HeaderBackground);
+    border-bottom: 1px solid var(--sapList_BorderColor);
+}
+
+.hcmEmployeeTable .sapMListTblHeaderCell .sapMText {
+    color: var(--sapList_HeaderTextColor);
+    font-weight: 600;
+}
+
+.hcmEmployeeTable .sapMListTblCell {
+    vertical-align: middle;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.hcmEmployeeTable .sapMListTblRow {
+    transition: background-color 0.15s ease;
+}
+
+.hcmEmployeeTable .hcmEmployeeIdentifier .sapMObjectIdentifierTitle,
+.hcmEmployeeTable .hcmEmployeeName .sapMObjectIdentifierTitle {
+    color: var(--sapTextColor);
+    font-weight: 600;
+}
+
+/* Tabela desktop */
+
+.hcmEmployeeDesktopTable {
+    width: 100%;
+    border-radius: 0.5rem;
+}
+
+.hcmEmployeeDesktopTable .sapUiTableColCell .sapMBtn {
+    max-width: 100%;
+}
+
+.hcmEmployeeDesktopTable .sapUiTableColCell .sapMBtnInner {
+    justify-content: flex-start;
+    border: none;
+    background: transparent;
+}
+
+.hcmEmployeeDesktopTable .sapUiTableCell {
+    vertical-align: middle;
+}
+
+
+/* =====================================================
+   OBJECT PAGE — COLABORADOR
+===================================================== */
+
+.hcmObjectPage {
+    background: #f3f6f9;
+}
+
+/* Cabeçalho */
+
+.hcmObjectPage .sapUxAPObjectPageHeaderTitle {
+    background: #fff !important;
+    border-bottom: 1px solid #e2e8ef !important;
+    box-shadow: 0 2px 8px rgba(20, 48, 75, 0.07);
+}
+
+.hcmObjectPage .sapUxAPObjectPageHeaderTitle .sapMTitle,
+.hcmObjectPage .sapUxAPObjectPageHeaderTitle .sapMObjectIdentifierTitle {
+    color: #173b63 !important;
+    font-weight: 700 !important;
+}
+
+.hcmObjectPage .sapUxAPObjectPageHeaderTitle .sapMObjectIdentifierText {
+    color: #647589 !important;
+}
+
+/* Botões do cabeçalho */
+
+.hcmObjectPage .sapUxAPObjectPageHeaderTitle .sapMBtnInner {
+    color: #245783 !important;
+    background: #f5f8fb !important;
+    border: 1px solid #d5e0eb !important;
+    border-radius: 0.4rem;
+}
+
+.hcmObjectPage .sapUxAPObjectPageHeaderTitle .sapMBtnIcon {
+    color: #245783 !important;
+}
+
+/* Informações principais */
+
+.hcmObjectPage .sapUxAPObjectPageHeaderContent {
+    background: #fff !important;
+    border-bottom: 1px solid #e1e7ee;
+}
+
+.hcmObjectPageHeaderContent {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 1.25rem 1.5rem 1.35rem;
+    gap: 0.75rem;
+}
+
+.hcmObjectPageHeaderContent > .sapMFlexItem {
+    min-width: 12rem;
+    margin: 0 0.5rem 0.25rem 0;
+    padding: 0.7rem 1.1rem;
+    box-sizing: border-box;
+    background: #f7f9fc;
+    border: 1px solid #e5ebf2;
+    border-radius: 0.55rem;
+}
+
+.hcmObjectPageHeaderContent .sapMLabel {
+    color: #647589;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.hcmObjectPageHeaderContent .sapMText,
+.hcmObjectPageHeaderContent .sapMObjStatus {
+    color: #183b5b;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Seções */
+
+.hcmObjectPage .sapUxAPObjectPageContainer {
+    background: #f3f6f9;
+}
+
+.hcmObjectPage .sapUxAPObjectPageSection {
+    margin-bottom: 0.75rem;
+}
+
+.hcmObjectPage .sapUxAPObjectPageSectionTitle {
+    color: #183b5b !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+}
+
+.hcmObjectPage .sapUxAPObjectPageSubSectionHeader {
+    padding-bottom: 0.5rem;
+}
+
+.hcmObjectPage .sapUxAPObjectPageSubSectionTitle {
+    color: #526579 !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+}
+
+.hcmObjectPage .sapUxAPBlockContainer {
+    padding: 0.75rem 1.25rem 1.25rem;
+}
+
+/* Tabelas da Object Page */
+
+.hcmObjectPageTable {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e2e8ef;
+    border-radius: 0.65rem;
+    overflow: hidden;
+}
+
+.hcmObjectPageTable .sapMListTbl {
+    background: #fff;
+}
+
+.hcmObjectPageTable .sapMListTblHeaderCell {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    background: #edf3f8 !important;
+    border-bottom: 1px solid #dce5ee;
+}
+
+.hcmObjectPageTable .sapMListTblHeaderCell .sapMText {
+    color: #304b67;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.hcmObjectPageTable .sapMListTblCell {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    vertical-align: middle;
+    border-bottom-color: #edf1f5;
+}
+
+.hcmObjectPageTable .sapMListTblCell .sapMText {
+    color: #334155;
+    font-size: 0.85rem;
+}
+
+.hcmObjectPageTable .sapMListTblRow:nth-child(even) {
+    background: #fafbfd;
+}
+
+.hcmObjectPageTable .sapMListNoData {
+    color: #718096;
+    padding: 1.5rem;
+}
+
+/* Rótulos com ícones */
+
+.hcmObjectPageFieldLabel {
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+}
+
+.hcmObjectPageFieldLabel .hcmFieldIcon {
+    color: #3976a8;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.hcmObjectPageFieldLabel .sapMLabel {
+    color: #718096;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE
+===================================================== */
+
+@media (max-width: 960px) {
+
+    .hcmMainContainer {
+        padding: 1rem;
+    }
+
+    .hcmKpiClickableList {
+        flex: 1 1 calc(50% - 0.5rem);
+        min-width: 13rem;
+    }
+
+    .hcmFilterFieldsIdentity > .sapMFlexItem,
+    .hcmFilterFieldsEmployment > .sapMFlexItem,
+    .hcmFilterFieldsOrganizational > .sapMFlexItem {
+        flex: 1 1 calc(50% - 0.4rem);
+    }
+
+    .hcmObjectPageHeaderContent {
+        padding: 1rem;
+    }
+
+    .hcmObjectPageHeaderContent > .sapMFlexItem {
+        min-width: 10rem;
+        flex: 1 1 calc(50% - 1rem);
+    }
+
+    .hcmObjectPage .sapUxAPBlockContainer {
+        padding: 0.5rem 0.75rem 1rem;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .hcmMainContainer {
+        padding: 0.5rem;
+        gap: 0.75rem;
+    }
+
+    .hcmCockpitHeader,
+    .hcmSectionCard {
+        padding: 1rem;
+    }
+
+    .hcmHeaderLogo {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .hcmTitleMain {
+        font-size: 1.15rem !important;
+    }
+
+    .hcmTextSub {
+        font-size: 0.75rem;
+    }
+
+    .hcmKpiClickableList {
+        flex: 1 1 100%;
+        min-width: 100%;
+    }
+
+    .hcmKpiCard {
+        min-height: 8.5rem;
+        padding: 1rem;
+    }
+
+    .hcmDateFilterContainer {
+        width: 100%;
+        box-sizing: border-box;
+        flex-wrap: wrap;
+    }
+
+    .hcmActiveEmployeeDetail {
+        padding: 0.75rem;
+    }
+
+    /* Filtros */
+
+    .hcmFilterGroup {
+        padding: 0.75rem 0.7rem 0.15rem;
+    }
+
+    .hcmFilterFieldsIdentity > .sapMFlexItem,
+    .hcmFilterFieldsEmployment > .sapMFlexItem,
+    .hcmFilterFieldsOrganizational > .sapMFlexItem {
+        flex: 1 1 100%;
+        min-width: 100%;
+    }
+
+    .hcmAdvancedFilterPanel .sapMPanelContent {
+        padding: 0.75rem 0.7rem 0.15rem !important;
+    }
+
+    .hcmFilterActions {
+        flex-wrap: wrap;
+        justify-content: stretch;
+    }
+
+    .hcmFilterActions .sapMBtn {
+        flex: 1 1 calc(50% - 0.5rem);
+        min-width: 0;
+    }
+
+    /* Tabela */
+
+    .hcmEmployeeTableContainer {
+        margin-top: 0.75rem;
+    }
+
+    .hcmEmployeeTableHeader {
+        padding-bottom: 0.75rem;
+    }
+
+    /* Object Page */
+
+    .hcmObjectPageHeaderContent {
+        padding: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .hcmObjectPageHeaderContent > .sapMFlexItem {
+        min-width: 100%;
+        margin-right: 0;
+    }
+
+    .hcmObjectPage .sapUxAPObjectPageSectionTitle {
+        font-size: 1rem !important;
+    }
+
+    .hcmObjectPage .sapUxAPBlockContainer {
+        padding: 0.25rem 0.5rem 0.75rem;
+    }
+
+    .hcmObjectPageTable .sapMListTblHeaderCell,
+    .hcmObjectPageTable .sapMListTblCell {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}

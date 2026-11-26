@@ -1,0 +1,88 @@
+<mvc:View
+    controllerName="com.moovilms.hcmcockpit.freestyle.zui5hcmcockpitfreestyle.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="page"
+        showHeader="false"
+        enableScrolling="true"
+        class="hcmPageBackground">
+
+        <content>
+
+            <VBox
+                width="100%"
+                class="hcmMainContainer">
+
+                <!-- CABEÇALHO CORPORATIVO -->
+                <core:Fragment
+                    fragmentName="com.moovilms.hcmcockpit.freestyle.zui5hcmcockpitfreestyle.fragment.CockpitHeader"
+                    type="XML"/>
+
+                <!-- INDICADORES DE RH -->
+                <core:Fragment
+                    fragmentName="com.moovilms.hcmcockpit.freestyle.zui5hcmcockpitfreestyle.fragment.KPISection"
+                    type="XML"/>
+
+                <!-- SEÇÃO DE COLABORADORES -->
+                <VBox class="hcmSectionCard">
+
+                    <!-- TÍTULO E PESQUISA -->
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        wrap="Wrap"
+                        width="100%"
+                        class="sapUiSmallMarginBottom">
+
+                        <VBox>
+
+                            <Title
+                                text="Colaboradores"
+                                level="H3"/>
+
+                            <Text
+                                text="Consulte os colaboradores e acesse seus respectivos dossiês."
+                                class="hcmSectionDescription"/>
+
+                        </VBox>
+
+                        <SearchField
+                            id="employeeSearch"
+                            width="18rem"/>
+
+                    </HBox>
+
+                    <!-- FILTROS DE CONSULTA -->
+                    <core:Fragment
+                        fragmentName="com.moovilms.hcmcockpit.freestyle.zui5hcmcockpitfreestyle.fragment.EmployeeFilters"
+                        type="XML"/>
+
+                    <!-- TABELA DESKTOP -->
+                    <VBox
+                        width="100%"
+                        visible="{device>/system/desktop}">
+
+                        <core:Fragment
+                            fragmentName="com.moovilms.hcmcockpit.freestyle.zui5hcmcockpitfreestyle.fragment.EmployeeTableDesktop"
+                            type="XML"/>
+
+                    </VBox>
+
+                    <!-- TABELA TABLET E CELULAR -->
+                    <VBox
+                        width="100%"
+                        visible="{= !${device>/system/desktop} }">
+
+                        <core:Fragment
+                            fragmentName="com.moovilms.hcmcockpit.freestyle.zui5hcmcockpitfreestyle.fragment.EmployeeTable"
+                            type="XML"/>
+
+                    </VBox>
+                </VBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

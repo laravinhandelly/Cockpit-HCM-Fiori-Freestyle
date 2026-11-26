@@ -1,0 +1,315 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table">
+
+    <VBox class="hcmEmployeeTableContainer">
+
+        <!-- CABEÇALHO -->
+        <VBox class="hcmEmployeeTableHeader">
+
+            <HBox
+                width="100%"
+                alignItems="Center"
+                justifyContent="SpaceBetween">
+
+                <Title
+                    text="Colaboradores"
+                    level="H3"
+                    class="hcmTableTitle"/>
+
+                <ObjectStatus
+                    id="employeeCountDesktop"
+                    text="0 colaboradores"
+                    state="Information"
+                    icon="sap-icon://group"
+                    class="hcmEmployeeCount"/>
+
+            </HBox>
+
+            <Text
+                text="Relação de colaboradores conforme os critérios selecionados."
+                class="hcmSectionDescription"/>
+
+        </VBox>
+
+        <!-- AÇÕES DE SELEÇÃO -->
+        <Toolbar class="hcmEmployeeSelectionToolbar">
+
+            <ObjectStatus
+                id="employeeSelectedCount"
+                text="0 selecionados"
+                state="Information"
+                icon="sap-icon://multi-select"/>
+
+            <ToolbarSpacer/>
+
+            <Button
+                text="Selecionar todos"
+                icon="sap-icon://multiselect-all"
+                type="Emphasized"
+                press=".onSelectAllEmployees"/>
+
+            <Button
+                text="Desmarcar todos"
+                icon="sap-icon://multiselect-none"
+                type="Emphasized"
+                press=".onClearEmployeeSelection"/>
+
+            <Button
+                id="btnGenerateDossiers"
+                text="Gerar dossiês"
+                icon="sap-icon://pdf-attachment"
+                type="Emphasized"
+                enabled="false"
+                press=".onGenerateSelectedDossiers"/>    
+
+        </Toolbar>
+
+        <!-- TABELA DESKTOP -->
+        <table:Table
+            id="employeeTableDesktop"
+            rows="{/EmployeeOverview}"
+            selectionMode="MultiToggle"
+            selectionBehavior="RowSelector"
+            cellClick=".onEmployeeDesktopCellClick"
+            fixedColumnCount="2"
+            enableColumnReordering="false"
+            enableSelectAll="false"
+            visibleRowCountMode="Fixed"
+            visibleRowCount="1"
+            width="100%"
+            rowSelectionChange=".onEmployeeDesktopSelectionChange"
+            class="hcmEmployeeDesktopTable">
+
+            <table:columns>
+
+                <!-- MATRÍCULA - FIXA -->
+                <table:Column width="8rem">
+                    <table:label>
+                        <Button
+                            text="Matrícula"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por matrícula">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="Employee"/>
+                            </customData>
+                        </Button>
+                    </table:label>
+                    <table:template>
+                        <ObjectIdentifier
+                            title="{Employee}"
+                            class="hcmEmployeeIdentifier"/>
+                    </table:template>
+                </table:Column>
+
+                <!-- NOME COMPLETO - FIXA -->
+                <table:Column width="19rem">
+                    <table:label>
+                        <Button
+                            text="Nome completo"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por nome completo">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="EmployeeFullName"/>
+                            </customData>
+                        </Button>
+                    </table:label>
+                    <table:template>
+                        <ObjectIdentifier
+                            title="{EmployeeFullName}"
+                            class="hcmEmployeeName"/>
+                    </table:template>
+                </table:Column>
+
+                <!-- UNIDADE ORGANIZACIONAL -->
+                <table:Column width="17rem">
+                    <table:label>
+                        <Button
+                            text="Unidade organizacional"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por unidade organizacional">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="OrganizationalUnitDescription"/>
+                            </customData>
+                        </Button>
+                    </table:label>
+                    <table:template>
+                        <Text
+                            text="{OrganizationalUnitDescription}"
+                            wrapping="false"/>
+                    </table:template>
+                </table:Column>
+
+                <!-- CARGO -->
+                <table:Column width="14rem">
+                    <table:label>
+                        <Button
+                            text="Cargo"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por cargo">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="PositionDescription"/>
+                            </customData>
+                        </Button>
+                    </table:label>
+                    <table:template>
+                        <Text
+                            text="{PositionDescription}"
+                            wrapping="false"/>
+                    </table:template>
+                </table:Column>
+
+                <!-- ÁREA DE PESSOAL -->
+                <table:Column width="11rem">
+                    <table:label>
+                        <Button
+                            text="Área de pessoal"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por área de pessoal">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="PersonnelArea"/>
+                            </customData>
+                        </Button>
+                    </table:label>
+                    <table:template>
+                        <Text text="{PersonnelArea}"/>
+                    </table:template>
+                </table:Column>
+
+                <!-- SUBÁREA DE PESSOAL -->
+                <table:Column width="12rem">
+                    <table:label>
+                        <Button
+                            text="Subárea de pessoal"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por subárea de pessoal">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="PersonnelSubarea"/>
+                            </customData>
+                        </Button>
+                    </table:label>
+                    <table:template>
+                        <Text text="{PersonnelSubarea}"/>
+                    </table:template>
+                </table:Column>
+
+                <!-- GRUPO -->
+                <table:Column width="9rem">
+                    <table:label>
+                        <Button
+                            text="Grupo"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por grupo">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="EmployeeGroup"/>
+                            </customData>
+                        </Button>
+                    </table:label>
+                    <table:template>
+                        <Text text="{EmployeeGroup}"/>
+                    </table:template>
+                </table:Column>
+
+                <!-- SUBGRUPO -->
+                <table:Column width="11rem">
+                    <table:label>
+                        <Button
+                            text="Subgrupo"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por subgrupo">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="EmployeeSubgroup"/>
+                            </customData>
+                        </Button>
+                    </table:label>
+                    <table:template>
+                        <Text text="{EmployeeSubgroup}"/>
+                    </table:template>
+                </table:Column>
+
+                <!-- EMPRESA -->
+                <table:Column
+                    width="9rem"
+                    hAlign="Center">
+                    <table:label>
+                        <Button
+                            text="Empresa"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por empresa">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="CompanyCode"/>
+                            </customData>
+                        </Button>
+                    </table:label>
+                    <table:template>
+                        <Text
+                            text="{CompanyCode}"
+                            textAlign="Center"/>
+                    </table:template>
+                </table:Column>
+
+                <!-- CENTRO DE CUSTO -->
+                <table:Column width="11rem">
+                    <table:label>
+                        <Button
+                            text="Centro de custo"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por centro de custo">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="CostCenter"/>
+                            </customData>
+                        </Button>
+                    </table:label>
+                    <table:template>
+                        <Text text="{CostCenter}"/>
+                    </table:template>
+                </table:Column>
+
+            </table:columns>
+
+        </table:Table>
+
+    </VBox>
+
+</core:FragmentDefinition>

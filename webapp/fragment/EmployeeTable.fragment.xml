@@ -1,0 +1,272 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <!-- TABELA DE COLABORADORES -->
+    <VBox class="hcmEmployeeTableContainer">
+
+        <!-- CABEÇALHO DA TABELA -->
+        <VBox class="hcmEmployeeTableHeader">
+
+            <HBox
+                width="100%"
+                alignItems="Center"
+                justifyContent="SpaceBetween">
+
+                <Title
+                    text="Colaboradores"
+                    level="H3"
+                    class="hcmTableTitle"/>
+
+                <ObjectStatus
+                    id="employeeCountMobile"
+                    text="0 colaboradores"
+                    state="Information"
+                    icon="sap-icon://group"
+                    class="hcmEmployeeCount"/>
+
+            </HBox>
+
+            <Text
+                text="Relação de colaboradores conforme os critérios selecionados."
+                class="hcmSectionDescription"/>
+
+        </VBox>
+
+        <!-- ROLAGEM HORIZONTAL -->
+        <ScrollContainer
+            width="100%"
+            height="auto"
+            horizontal="true"
+            vertical="false"
+            focusable="true">
+
+            <Table
+                id="employeeTableMobile"
+                width="110rem"
+                fixedLayout="true"
+                growing="false"
+                updateFinished=".onEmployeeTableUpdateFinished"
+                noDataText="Nenhum colaborador encontrado"
+                items="{/EmployeeOverview}"
+                class="hcmEmployeeTable"
+                showSeparators="Inner">
+
+                <columns>
+
+                    <!-- IDENTIFICAÇÃO -->
+                    <Column width="8rem">
+                        <Button
+                            text="Matrícula"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por matrícula">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="Employee"/>
+                            </customData>
+                        </Button>
+                    </Column>
+
+                    <Column width="19rem">
+                        <Button
+                            text="Nome completo"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por nome completo">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="EmployeeFullName"/>
+                            </customData>
+                        </Button>
+                    </Column>
+
+                    <!-- ESTRUTURA ORGANIZACIONAL -->
+                    <Column width="17rem">
+                        <Button
+                            text="Unidade organizacional"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por unidade organizacional">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="OrganizationalUnitDescription"/>
+                            </customData>
+                        </Button>
+                    </Column>
+
+                    <Column width="14rem">
+                        <Button
+                            text="Cargo"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por cargo">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="PositionDescription"/>
+                            </customData>
+                        </Button>
+                    </Column>
+
+                    <!-- VÍNCULO FUNCIONAL -->
+                    <Column width="11rem">
+                        <Button
+                            text="Área de pessoal"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por área de pessoal">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="PersonnelArea"/>
+                            </customData>
+                        </Button>
+                    </Column>
+
+                    <Column width="12rem">
+                        <Button
+                            text="Subárea de pessoal"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por subárea de pessoal">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="PersonnelSubarea"/>
+                            </customData>
+                        </Button>
+                    </Column>
+
+                    <Column width="9rem">
+                        <Button
+                            text="Grupo"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por grupo">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="EmployeeGroup"/>
+                            </customData>
+                        </Button>
+                    </Column>
+
+                    <Column width="11rem">
+                        <Button
+                            text="Subgrupo"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por subgrupo">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="EmployeeSubgroup"/>
+                            </customData>
+                        </Button>
+                    </Column>
+
+                    <!-- INFORMAÇÕES ADMINISTRATIVAS -->
+                    <Column
+                        width="9rem"
+                        hAlign="Center">
+                        <Button
+                            text="Empresa"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por empresa">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="CompanyCode"/>
+                            </customData>
+                        </Button>
+                    </Column>
+
+                    <Column width="11rem">
+                        <Button
+                            text="Centro de custo"
+                            icon="sap-icon://sort"
+                            type="Transparent"
+                            press=".onSortEmployeeTable"
+                            tooltip="Ordenar por centro de custo">
+                            <customData>
+                                <core:CustomData
+                                    key="sortProperty"
+                                    value="CostCenter"/>
+                            </customData>
+                        </Button>
+                    </Column>
+
+                </columns>
+
+                <!-- REGISTROS -->
+                <items>
+
+                    <ColumnListItem 
+                        type="Navigation"
+                        press=".onEmployeeMobileRowPress">
+
+                        <cells>
+
+                            <!-- MATRÍCULA -->
+                            <ObjectIdentifier
+                                title="{Employee}"
+                                class="hcmEmployeeIdentifier"/>
+
+                            <!-- NOME COMPLETO -->
+                            <ObjectIdentifier
+                                title="{EmployeeFullName}"
+                                class="hcmEmployeeName"/>
+
+                            <!-- ESTRUTURA ORGANIZACIONAL -->
+                            <Text
+                                text="{OrganizationalUnitDescription}"
+                                wrapping="false"/>
+
+                            <Text
+                                text="{PositionDescription}"
+                                wrapping="false"/>
+
+                            <!-- VÍNCULO FUNCIONAL -->
+                            <Text text="{PersonnelArea}"/>
+
+                            <Text text="{PersonnelSubarea}"/>
+
+                            <Text text="{EmployeeGroup}"/>
+
+                            <Text text="{EmployeeSubgroup}"/>
+
+                            <!-- INFORMAÇÕES ADMINISTRATIVAS -->
+                            <Text
+                                text="{CompanyCode}"
+                                textAlign="Center"/>
+
+                            <Text text="{CostCenter}"/>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </ScrollContainer>
+
+    </VBox>
+
+</core:FragmentDefinition>

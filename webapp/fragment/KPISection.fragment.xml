@@ -1,0 +1,254 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <!-- SEÇÃO DE INDICADORES -->
+    <VBox class="hcmSectionCard">
+
+        <HBox
+            alignItems="Center"
+            justifyContent="SpaceBetween"
+            wrap="Wrap"
+            width="100%"
+            class="sapUiSmallMarginBottom">
+
+            <VBox>
+
+                <Title
+                    text="Indicadores de RH"
+                    level="H3"/>
+
+                <Text
+                    text="Visão geral dos principais indicadores de pessoal"
+                    class="hcmSectionDescription"/>
+
+            </VBox>
+
+            <!-- FILTRO GLOBAL DE DATA -->
+            <HBox
+                alignItems="Center"
+                class="hcmDateFilterContainer">
+
+                <Label
+                    text="Data de referência:"
+                    labelFor="referenceDate"
+                    class="sapUiTinyMarginEnd"/>
+
+                <DatePicker
+                    id="referenceDate"
+                    width="12rem"
+                    displayFormat="dd/MM/yyyy"
+                    valueFormat="yyyy-MM-dd"
+                    change=".onReferenceDateChange"/>
+
+            </HBox>
+
+        </HBox>
+
+        <!-- CARDS DE KPI -->
+        <HBox
+            width="100%"
+            wrap="Wrap"
+            class="hcmKpiRow">
+
+            <!-- CARD 1: COLABORADORES ATIVOS -->
+            <List
+                width="auto"
+                showSeparators="None"
+                backgroundDesign="Transparent"
+                itemPress=".onOpenActiveEmployeeDetail"
+                class="hcmKpiClickableList">
+
+                <CustomListItem type="Active">
+
+                    <VBox class="hcmKpiCard hcmBorderGood">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            width="100%">
+
+                            <Text
+                                text="Colaboradores ativos"
+                                class="hcmKpiTitle"/>
+
+                            <core:Icon
+                                src="sap-icon://employee"
+                                class="hcmKpiIcon good"
+                                size="1.25rem"/>
+
+                        </HBox>
+
+                        <HBox
+                            alignItems="Baseline"
+                            class="sapUiTinyMarginTop">
+
+                            <Text
+                                id="activeEmployeeValue"
+                                text="{hcmKPI>/activeEmployeeCount}"
+                                class="hcmKpiValue"/>
+
+                        </HBox>
+
+                        <Text
+                            text="Quadro atual"
+                            class="hcmKpiSub"/>
+
+                    </VBox>
+
+                </CustomListItem>
+
+            </List>
+
+            <!-- CARD 2: ADMISSÕES E REENTRADAS -->
+            <List
+                width="auto"
+                showSeparators="None"
+                backgroundDesign="Transparent"
+                itemPress=".onOpenHiringDetail"
+                class="hcmKpiClickableList">
+
+                <CustomListItem type="Active">
+
+                    <VBox class="hcmKpiCard hcmBorderNeutral">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            width="100%">
+
+                            <Text
+                                text="Admissões e reentradas"
+                                class="hcmKpiTitle"/>
+
+                            <core:Icon
+                                src="sap-icon://add-employee"
+                                class="hcmKpiIcon neutral"
+                                size="1.25rem"/>
+
+                        </HBox>
+
+                        <HBox
+                            alignItems="Baseline"
+                            class="sapUiTinyMarginTop">
+
+                            <Text
+                                id="totalHiringValue"
+                                text="{hcmKPI>/totalHiringCount}"
+                                class="hcmKpiValue"/>
+
+                        </HBox>
+
+                        <Text
+                            text="{= 'Admissões: ' + ${hcmKPI>/admissionCount} + ' | Reingressos: ' + ${hcmKPI>/reentryCount} }"
+                            class="hcmKpiSub"/>
+
+                    </VBox>
+
+                </CustomListItem>
+
+            </List>
+
+            <!-- CARD 3: AUSÊNCIAS -->
+            <List
+                width="auto"
+                showSeparators="None"
+                backgroundDesign="Transparent"
+                itemPress=".onOpenAbsenceDetail"
+                class="hcmKpiClickableList">
+
+                <CustomListItem type="Active">
+
+                    <VBox class="hcmKpiCard hcmBorderCritical">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            width="100%">
+
+                            <Text
+                                text="Ausências"
+                                class="hcmKpiTitle"/>
+
+                            <core:Icon
+                                src="sap-icon://calendar"
+                                class="hcmKpiIcon critical"
+                                size="1.25rem"/>
+
+                        </HBox>
+
+                        <HBox
+                            alignItems="Baseline"
+                            class="sapUiTinyMarginTop">
+
+                            <Text
+                                id="totalAbsenceValue"
+                                text="{hcmKPI>/totalAbsenceCount}"
+                                class="hcmKpiValue"/>
+
+                        </HBox>
+
+                        <Text
+                            text="Afastamentos e férias"
+                            class="hcmKpiSub"/>
+
+                    </VBox>
+
+                </CustomListItem>
+
+            </List>
+
+            <!-- CARD 4: COTAS A VENCER -->
+            <List
+                width="auto"
+                showSeparators="None"
+                backgroundDesign="Transparent"
+                itemPress=".onOpenAbsenceQuotaExpiryDetail"
+                class="hcmKpiClickableList">
+
+                <CustomListItem type="Active">
+
+                    <VBox class="hcmKpiCard hcmBorderError">
+
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            alignItems="Center"
+                            width="100%">
+
+                            <Text
+                                text="Cotas a vencer"
+                                class="hcmKpiTitle"/>
+
+                            <core:Icon
+                                src="sap-icon://alert"
+                                class="hcmKpiIcon error"
+                                size="1.25rem"/>
+
+                        </HBox>
+
+                        <HBox
+                            alignItems="Baseline"
+                            class="sapUiTinyMarginTop">
+
+                            <Text
+                                id="totalExpiringQuotasValue"
+                                text="{hcmKPI>/totalExpiringQuotas}"
+                                class="hcmKpiValue"/>
+
+                        </HBox>
+
+                        <Text
+                            text="{= 'Críticas: ' + ${hcmKPI>/criticalQuotaCount} + ' | Atenção: ' + ${hcmKPI>/attentionQuotaCount} }"
+                            class="hcmKpiSub"/>
+
+                    </VBox>
+
+                </CustomListItem>
+
+            </List>
+
+        </HBox>
+
+    </VBox>
+
+</core:FragmentDefinition>

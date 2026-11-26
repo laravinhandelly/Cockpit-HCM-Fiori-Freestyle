@@ -1,0 +1,24 @@
+{
+  "generationParameters": {
+    "generationDate": "Wed Nov 18 2026 08:54:43 GMT-0300 (Brasilia Standard Time)",
+    "generatorPlatform": "Visual Studio Code",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "https://ndc-s4hana.opus-idc.com.br:8100/sap/opu/odata/sap/ZUI_HCM_COCKPIT_O2",
+    "appName": "zui5hcmcockpitfreestyle",
+    "appTitle": "Cockpit HCM",
+    "appDescription": "Cockpit HCM - Gestão e análise de informações de colaboradores",
+    "appNamespace": "com.moovilms.hcmcockpit.freestyle",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.114.0",
+    "enableCodeAssist": false,
+    "enableEslint": false,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.19.0",
+    "template": "Basic V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

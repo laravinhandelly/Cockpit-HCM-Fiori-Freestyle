@@ -1,0 +1,43 @@
+
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <!-- CABEÇALHO CORPORATIVO -->
+    <VBox class="hcmCockpitHeader">
+
+        <HBox
+            alignItems="Center"
+            class="hcmHeaderLeft">
+
+            <Image
+                id="cockpitLogo"
+                src="{
+                    value: 'com/moovilms/hcmcockpit/freestyle/zui5hcmcockpitfreestyle/imagens/Logo.jpg',
+                    formatter: 'sap.ui.require.toUrl'
+                }"
+                width="48px"
+                height="48px"
+                densityAware="false"
+                decorative="false"
+                alt="Logo"
+                class="hcmHeaderLogo"/>
+
+            <VBox class="hcmHeaderTitles">
+
+                <Title
+                    text="Cockpit HCM"
+                    level="H2"
+                    class="hcmTitleMain"/>
+
+                <Text
+                    text="Gestão e análise de informações de colaboradores"
+                    class="hcmTextSub"/>
+
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+
+</core:FragmentDefinition>
